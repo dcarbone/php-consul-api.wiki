@@ -2,7 +2,8 @@
 
 `DCarbone\PHPConsulAPI\Config` mirrors the Go client's
 [`api.Config`](https://pkg.go.dev/github.com/hashicorp/consul/api#Config). Every constructor parameter is optional and
-has a matching getter and setter (`getAddress()` / `setAddress()`, and so on).
+has a matching getter and setter (`getAddress()` / `setAddress()`, and so on). Where behavior differs from Go, it is
+listed in [[Differences from Go]].
 
 ```php
 use DCarbone\PHPConsulAPI\Config;

@@ -25,6 +25,7 @@ echo $pair->Value; // "world"
 - [[Models]]: constructing, reading, and serializing API models
 - [[Big Integers]]: `uint64` values as `Brick\Math\BigInteger`
 - [[Durations and Time]]: Go-style durations and timestamps
+- [[Differences from Go]]: every known divergence from the Go client
 - [[Upgrading]]: notes on breaking changes between versions
 - [[Development]]: running tests and static analysis
 
