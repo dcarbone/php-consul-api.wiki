@@ -21,7 +21,7 @@ composer require dcarbone/php-consul-api:^v3.1
 use DCarbone\PHPConsulAPI\Config;
 use DCarbone\PHPConsulAPI\Consul;
 
-// Reads CONSUL_HTTP_ADDR, CONSUL_HTTP_TOKEN, etc., falling back to http://127.0.0.1:8500
+// Reads CONSUL_HTTP_ADDR, CONSUL_HTTP_TOKEN, etc., falling back to http://localhost:8500
 $consul = new Consul();
 
 // Explicit configuration

@@ -36,6 +36,7 @@ Tests live under `tests/Unit` and `tests/Integration`.
 |--------------------|---------------------------------------------------------|
 | `unit`             | `tests/Unit`                                            |
 | `usage-config`     | `Config` integration                                    |
+| `usage-config-states` | `Config` end-to-end: address formats, unix socket, token precedence, TLS/mTLS |
 | `usage-request`    | `Request` integration                                   |
 | `usage-acl`        | ACL client                                              |
 | `usage-agent`      | Agent client                                            |
@@ -57,6 +58,9 @@ Integration tests start and stop a single `consul agent -dev` themselves (`tests
 - Nothing else may be listening on `127.0.0.1:8500`.
 - The agent uses `tests/consul.hcl`, with ACLs enabled and management token `00000000-0000-0000-0000-000000000001`.
 - Data, the PID file, and logs are written to `tmp/` (`tmp/consul.log` is useful when a test fails).
+- `usage-config-states` also generates a CA and certificates with `consul tls` into `tmp/tls`, and starts the agent
+  with a unix socket (`tmp/consul.sock`) and an HTTPS listener on `127.0.0.1:8501` that requires a client certificate.
+  `openssl` is used to build a hashed `CAPath` directory; the `CAPath` test is skipped without it.
 
 ## Static analysis and code style
 

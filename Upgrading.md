@@ -16,6 +16,21 @@ Go client:
 If you talk to Consul over HTTPS with a private CA, set `CAFile`. Otherwise requests will now fail with a certificate
 error.
 
+### Config matches Go's `api.NewClient`
+
+`Config` and `new Consul(config: ...)` now follow the Go client exactly:
+
+- The default address is `localhost:8500` (was `127.0.0.1:8500`).
+- `Address` may include a `http://`, `https://` or `unix://` scheme and a path prefix (`https://proxy/consul`).
+  Unknown schemes throw `\InvalidArgumentException`.
+- `TokenFile` / `CONSUL_HTTP_TOKEN_FILE` follow Go's token precedence. See [[Configuration]].
+- `CONSUL_HTTP_SSL` and `CONSUL_HTTP_SSL_VERIFY` are parsed like Go's `strconv.ParseBool`. `yes`, `no`, `on` and `off`
+  are no longer accepted, and empty values are treated as unset.
+- `Namespace` is read from `CONSUL_NAMESPACE`.
+- New parameters: `Partition` (`CONSUL_PARTITION`), `PathPrefix`, `CAPath` (`CONSUL_CAPATH`) and `TLSServerName`
+  (`CONSUL_TLS_SERVER_NAME`).
+- `Config::merge()` no longer modifies the config passed to it.
+
 ### HTTP basic auth is sent
 
 `HttpAuth` / `CONSUL_HTTP_AUTH` was parsed but never sent. It is now sent as HTTP basic auth on every request. If you
